@@ -1,6 +1,6 @@
-const Item = require('../models/itemModel')
+import Item from '../models/itemModel.js'
 
-exports.getAllItems = async(req,res,next)=>{
+export const getAllItems = async(req,res,next)=>{
     
     try {
         const items = await Item.find()
@@ -21,7 +21,7 @@ exports.getAllItems = async(req,res,next)=>{
 }
 
 //localhost:3000/api/items/id
-exports.getOneItem = async(req,res,next)=>{
+export const getOneItem = async(req,res,next)=>{
     
     try {
         const item = await Item.findById(req.params.id);
@@ -41,7 +41,7 @@ exports.getOneItem = async(req,res,next)=>{
 }
 
 
-exports.addItem = async(req,res,next)=>{
+export const addItem = async(req,res,next)=>{
     
     try {
         const item = await Item.create(req.body);
@@ -60,11 +60,11 @@ exports.addItem = async(req,res,next)=>{
     
 }
 
-exports.updateItem = async(req,res,next)=>{
+export const updateItem = async(req,res,next)=>{
     
     try {
         const item = await Item.findByIdAndUpdate(req.params.id,req.body,{
-            new: true,
+            returnDocument: 'after',
             runValidators:true
         });
         res.status(200).json({
@@ -82,10 +82,10 @@ exports.updateItem = async(req,res,next)=>{
     
 }
 
-exports.deleteItem = async(req,res,next)=>{
+export const deleteItem = async(req,res,next)=>{
     
     try {
-        const item = await Item.findOneAndDelete(req.params.id);
+        const item = await Item.findByIdAndDelete(req.params.id);
         res.status(200).json({
             status:'success',
         });

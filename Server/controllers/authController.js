@@ -1,18 +1,17 @@
-const User = require('.././models/userModel')
-const bcrypt = require('bcryptjs')
+import bcrypt from 'bcryptjs'
+import User from '../models/userModel.js'
 
-exports.signUp = async (req,res) => {
-    const {username,password} = req.body
-    const hashpassword = await bcrypt.hash(password,12);
+export const signUp = async (req, res) => {
+    const { username, password } = req.body
     try {
+        const hashpassword = await bcrypt.hash(password, 12)
         const newUser = await User.create({
             username,
             password: hashpassword
-
-        });
+        })
         res.status(201).json({
             status: 'success',
-            data : {
+            data: {
                 user: newUser
             }
         })
@@ -23,26 +22,25 @@ exports.signUp = async (req,res) => {
     }
 }
 
-exports.login = async (req,res) => {
-    const {username, password} = req.body;
-    const hashpassword = await bcrypt.hash(password,12);
+export const login = async (req, res) => {
+    const { username, password } = req.body
     try {
-        const user = await User.findOne({username})
-        if(!user){
-            res.status(404).json({
-                status : 'fail',
+        const user = await User.findOne({ username })
+        if (!user) {
+            return res.status(404).json({
+                status: 'fail',
                 message: 'user not found'
             })
         }
-        const iscorrect = await bcrypt.compare(password,user.password)
+        const iscorrect = await bcrypt.compare(password, user.password)
 
-        if(iscorrect){
+        if (iscorrect) {
             res.status(200).json({
-                status: 'succes'
+                status: 'success'
             })
-        }else{
+        } else {
             res.status(400).json({
-                status:'fail',
+                status: 'fail',
                 message: 'incorrect username or password'
             })
         }

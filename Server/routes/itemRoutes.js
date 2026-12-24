@@ -1,5 +1,5 @@
-const express = require('express')
-const itemController = require('../controllers/itemController')
+import express from 'express'
+import * as itemController from '../controllers/itemController.js'
 
 const router = express.Router()
 
@@ -16,4 +16,4 @@ router
     .patch(itemController.updateItem)
     .delete(itemController.deleteItem)
 
-module.exports = router;
+export default router
